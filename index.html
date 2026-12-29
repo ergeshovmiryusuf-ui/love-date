@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наше свидание ❤️</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ff758c,#ffb199);
+}
+
+.box{
+background:white;
+padding:30px;
+border-radius:25px;
+width:90%;
+max-width:400px;
+text-align:center;
+box-shadow:0 10px 30px #555;
+}
+
+h1{
+color:#ff3366;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+background:#ff3366;
+color:white;
+}
+
+.no{
+background:#aaa;
+position:absolute;
+}
+
+select{
+padding:12px;
+border-radius:15px;
+font-size:16px;
+margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🌹 Привет</h1>
+
+<p id="text">
+Пойдёшь со мной на свидание? ❤️
+</p>
+
+<div id="buttons">
+<button onclick="yes()">Да ❤️</button>
+<button class="no" id="no" onmouseover="moveNo()">Нет 😅</button>
+</div>
+
+</div>
+
+
+<script>
+
+let placeChoice="";
+
+
+function moveNo(){
+let no=document.getElementById("no");
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+}
+
+
+function yes(){
+
+text.innerHTML="Куда пойдём? ❤️";
+
+buttons.innerHTML=`
+
+<button onclick="place('☕ Кофе')">☕ Кофейня</button>
+<button onclick="place('🍽 Ресторан')">🍽 Ресторан</button>
+<button onclick="place('🌆 Прогулка')">🌆 Прогулка</button>
+
+`;
+
+}
+
+
+function place(p){
+
+placeChoice=p;
+
+text.innerHTML="Выбери день 📅";
+
+buttons.innerHTML=`
+
+<select id="day">
+<option>Пятница</option>
+<option>Суббота</option>
+<option>Воскресенье</option>
+</select>
+
+<br>
+
+<button onclick="time()">Дальше ❤️</button>
+
+`;
+
+}
+
+
+function time(){
+
+let day=document.getElementById("day").value;
+
+text.innerHTML="Выбери время ⏰";
+
+buttons.innerHTML=`
+
+<select id="hour">
+<option>18:00</option>
+<option>19:00</option>
+<option>20:00</option>
+<option>21:00</option>
+</select>
+
+<br>
+
+<button onclick="finish('${day}')">
+Готово ❤️
+</button>
+
+`;
+
+}
+
+
+function finish(day){
+
+let hour=document.getElementById("hour").value;
+
+text.innerHTML=
+"🥰 Всё готово!<br><br>"+
+"📍 "+placeChoice+"<br>"+
+"📅 "+day+"<br>"+
+"⏰ "+hour+
+"<br><br>До встречи ❤️";
+
+buttons.innerHTML="";
+
+}
+
+</script>
+
+</body>
+</html>
